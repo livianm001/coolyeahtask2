@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Formulir</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 750px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #ff6b6b 0%, #ff8e53 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .form-container {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+        }
+        
+        label i {
+            margin-right: 10px;
+            color: #ff6b6b;
+        }
+        
+        input[type="text"],
+        input[type="password"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #6a11cb;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.2);
+            outline: none;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .radio-option:hover, .checkbox-option:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 8px;
+            width: 18px;
+            height: 18px;
+            accent-color: #6a11cb;
+        }
+        
+        button {
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        button i {
+            margin-left: 8px;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(106, 17, 203, 0.4);
+        }
+        
+        .required {
+            color: #ff6b6b;
+        }
+        
+        .form-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ddd, transparent);
+            margin: 25px 0;
+        }
+        
+        @media (max-width: 600px) {
+            .header {
+                padding: 20px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .radio-group, .checkbox-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-pencil-alt"></i> Formulir Pendaftaran</h1>
+            <p>Silakan isi formulir berikut dengan data yang valid</p>
+        </div>
+        
+        <div class="form-container">
+            <form action="#" method="post">
+                <!-- Input Text -->
+                <div class="form-group">
+                    <label for="nama"><i class="fas fa-user"></i> Nama Lengkap <span class="required">*</span></label>
+                    <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+                
+                <!-- Input Password -->
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" placeholder="Buat password yang kuat" required>
+                </div>
+                
+                <!-- Textarea -->
+                <div class="form-group">
+                    <label for="alamat"><i class="fas fa-home"></i> Alamat Lengkap</label>
+                    <textarea id="alamat" name="alamat" placeholder="Masukkan alamat lengkap Anda"></textarea>
+                </div>
+                
+                <div class="form-divider"></div>
+                
+                <!-- Radio Button -->
+                <div class="form-group">
+                    <label><i class="fas fa-venus-mars"></i> Jenis Kelamin <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="laki" name="jenis_kelamin" value="laki" required>
+                            <label for="laki">Laki-laki</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="perempuan" name="jenis_kelamin" value="perempuan">
+                            <label for="perempuan">Perempuan</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Checkbox -->
+                <div class="form-group">
+                    <label><i class="fas fa-heart"></i> Hobi</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="hobi1" name="hobi" value="membaca">
+                            <label for="hobi1">Membaca</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="hobi2" name="hobi" value="olahraga">
+                            <label for="hobi2">Olahraga</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="hobi3" name="hobi" value="musik">
+                            <label for="hobi3">Musik</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="hobi4" name="hobi" value="traveling">
+                            <label for="hobi4">Traveling</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-divider"></div>
+                
+                <!-- Select Option -->
+                <div class="form-group">
+                    <label for="pendidikan"><i class="fas fa-graduation-cap"></i> Pendidikan Terakhir <span class="required">*</span></label>
+                    <select id="pendidikan" name="pendidikan" required>
+                        <option value="">-- Pilih Pendidikan --</option>
+                        <option value="smp">SMP</option>
+                        <option value="sma">SMA/Sederajat</option>
+                        <option value="d3">Diploma (D3)</option>
+                        <option value="s1">Sarjana (S1)</option>
+                        <option value="s2">Magister (S2)</option>
+                        <option value="s3">Doktor (S3)</option>
+                    </select>
+                </div>
+                
+                <!-- Submit Button -->
+                <div class="form-group">
+                    <button type="submit"><i class="fas fa-paper-plane"></i> Kirim Formulir</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
